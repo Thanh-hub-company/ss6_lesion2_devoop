@@ -6,10 +6,11 @@ services:
       POSTGRES_DB: banking_db
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: password
-    ports:
-      - "5432:5432"
+    # Đã gỡ bỏ ports: - "5432:5432" để chặn truy cập từ bên ngoài host
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - pg-data:/var/lib/postgresql/data
+    networks:
+      - banking-network
 
   account-service:
     build: .
@@ -22,6 +23,12 @@ services:
       SPRING_DATASOURCE_PASSWORD: password
     depends_on:
       - core-db
+    networks:
+      - banking-network
 
 volumes:
-  pgdata:
+  pg-data:
+
+networks:
+  banking-network:
+    driver: bridge
